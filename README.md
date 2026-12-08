@@ -31,7 +31,7 @@ Results below refer to the linked completed main-branch run, not a moving branch
 | v1.15.1 | success | success / success | 740f48cb6bba | 2026-10-24T17:47:47Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/40117015174) |
 | v1.15.0 | success | success / success | 740f48cb6bba | 2026-10-24T17:48:47Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/40117015105) |
 | v1.14.0 | success | success / success | 740f48cb6bba | 2026-10-24T17:45:52Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/40117015167) |
-| v1.13.0 | success | success / success | 740f48cb6bba | 2026-10-24T17:48:42Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/40117015151) |
+| v1.13.0 | missing | missing / missing | - | - | [Workflow](https://github.com/uoohyo/action-stm32-cmake-sample/actions/workflows/test-stm32-v1.13.0.yml) |
 | v1.12.1 | success | success / success | 740f48cb6bba | 2026-10-24T17:48:31Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/40117015072) |
 | v1.12.0 | success | success / success | 740f48cb6bba | 2026-10-24T17:48:26Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/40117015114) |
 | v1.11.1 | success | success / success | 740f48cb6bba | 2026-10-24T17:47:21Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/40117015104) |
