@@ -198,5 +198,5 @@ jobs:
       - name: Dispatch unverified Action and image revisions
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.PAT_TOKEN }}
         run: python3 .github/scripts/dispatch-tests.py dispatch stm32 /tmp/all_versions.txt

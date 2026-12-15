@@ -42,6 +42,8 @@ class DownstreamTests(unittest.TestCase):
         self.assertIn('projects/**' if kind == 'ccs' else 'f103c8t6_project/**', push_paths)
         self.assertIn('.github/scripts/**', push_paths)
         self.assertIn('.github/templates/', push_paths)
+        dispatch_step = workflow.split('- name: Dispatch unverified Action and image revisions', 1)[1]
+        self.assertIn('GH_TOKEN: ${{ secrets.PAT_TOKEN }}', dispatch_step)
 
     def test_dispatch_skips_known_revision_and_requests_changed_revision(self):
         known = {'workflow_runs': [{'display_title': 'Verify 1.2.3 old-key'}]}
