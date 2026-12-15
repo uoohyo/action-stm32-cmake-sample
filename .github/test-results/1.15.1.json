@@ -4,11 +4,11 @@
   "status": "pending",
   "collection_status": "pending",
   "configurations": {},
-  "collected_at": "2026-12-15T16:43:15Z",
+  "collected_at": "2026-12-15T16:44:05Z",
   "head_sha": "76dca62901f03d9718f9cadbc8e9b02ab197f4a8",
   "branch": "main",
   "run_id": "49592860755",
   "run_attempt": 1,
-  "timestamp": "2026-12-15T16:43:08Z",
+  "timestamp": "2026-12-15T16:43:33Z",
   "log_url": "https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49592860755"
 }
