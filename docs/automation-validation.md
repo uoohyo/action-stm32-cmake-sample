@@ -1,6 +1,18 @@
 # Automation validation and operating boundaries
 
-Run the non-vendor regression checks with `python3 -m unittest discover -s tests -v`.
+Render the current template before running the non-vendor regression checks:
+
+```bash
+printf '%s\n' .github/workflows/test-stm32-v*.yml \
+  | sed 's|.github/workflows/test-stm32-v||; s|.yml$||' > /tmp/sample-versions.txt
+python3 .github/scripts/dispatch-tests.py prepare stm32 /tmp/sample-versions.txt
+python3 -m unittest discover -s tests -v
+```
+
+Template changes are committed without manually updating generated workflows.
+The synchronization workflow renders and publishes those files on main. Sample
+jobs have a 45-minute timeout; a timeout is not reported as a successful build.
+
 They do not download or install TI/ST software. The `Validate Automation` PR check
 covers scripts and template consistency; version-specific workflows remain explicitly
 dispatchable for real toolchain tests.
