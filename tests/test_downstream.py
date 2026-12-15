@@ -1,6 +1,9 @@
 import importlib.util
 import json
 import os
+import re
+import subprocess
+import textwrap
 from pathlib import Path
 import tempfile
 import unittest
@@ -15,6 +18,21 @@ spec.loader.exec_module(pipeline)
 
 
 class DownstreamTests(unittest.TestCase):
+    def test_readme_render_step_does_not_dirty_script_permissions(self):
+        workflow = (ROOT / '.github/workflows/sync-test-results.yml').read_text()
+        step = re.search(r'- name: Update README Table\n        run: \|\n(.*?)(?=\n      - name:)', workflow, re.S).group(1)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            scripts = root / '.github/scripts'
+            scripts.mkdir(parents=True)
+            for name in ['update-readme-table.sh', 'render-results.py']:
+                (scripts / name).write_text((ROOT / '.github/scripts' / name).read_text())
+            (root / '.github/workflows').mkdir()
+            (root / 'README.md').write_text('# Samples\n')
+            subprocess.run(['bash', '-e', '-c', textwrap.dedent(step)], cwd=root, check=True)
+            self.assertFalse((scripts / 'update-readme-table.sh').stat().st_mode & 0o111)
+            self.assertIn('TEST_RESULTS_START', (root / 'README.md').read_text())
+
     def test_source_updates_use_the_same_deduplicated_dispatch_path(self):
         kind = 'ccs' if (ROOT / 'projects').is_dir() else 'stm32'
         template = (ROOT / f'.github/templates/test-{kind}-template.yml').read_text()
