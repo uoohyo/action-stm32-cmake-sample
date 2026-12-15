@@ -92,3 +92,5 @@ An `action-versions-updated` notification reconciles published Action Releases w
 Test completion refreshes the README immediately; the periodic collector remains a recovery path. The latest running validation is shown as pending, so an older successful run is not reported as verification of a newly deployed image. Both configurations must pass in the same run attempt. Re-run all jobs after a partial attempt to produce complete evidence.
 
 `PAT_TOKEN` needs Contents and Workflows write access to publish generated workflows. `GITHUB_TOKEN` with Actions write access dispatches the tests. Generated maintenance commits skip push-triggered tests because the dispatcher requests exactly the revisions requiring verification.
+
+Changes to sample sources, templates or automation scripts on `main` use the same revision-aware synchronization workflow as release notifications. Per-version workflows run through explicit dispatch, avoiding duplicate push and notification builds.

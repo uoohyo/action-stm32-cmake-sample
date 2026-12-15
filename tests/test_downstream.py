@@ -15,6 +15,16 @@ spec.loader.exec_module(pipeline)
 
 
 class DownstreamTests(unittest.TestCase):
+    def test_source_updates_use_the_same_deduplicated_dispatch_path(self):
+        kind = 'ccs' if (ROOT / 'projects').is_dir() else 'stm32'
+        template = (ROOT / f'.github/templates/test-{kind}-template.yml').read_text()
+        self.assertNotIn('\n  push:', template)
+        workflow = (ROOT / '.github/workflows/sync-test-workflows.yml').read_text()
+        push_paths = workflow.split('\n  push:', 1)[1].split('\nconcurrency:', 1)[0]
+        self.assertIn('projects/**' if kind == 'ccs' else 'f103c8t6_project/**', push_paths)
+        self.assertIn('.github/scripts/**', push_paths)
+        self.assertIn('.github/templates/', push_paths)
+
     def test_dispatch_skips_known_revision_and_requests_changed_revision(self):
         known = {'workflow_runs': [{'display_title': 'Verify 1.2.3 old-key'}]}
         with patch.dict(os.environ, GITHUB_REPOSITORY='owner/repo'), \

@@ -166,6 +166,5 @@ class GeneratedWorkflowTests(unittest.TestCase):
         self.assertLess(template.index('Remove previous'), template.index('- name: Build with'))
         self.assertIn("steps.build.outcome", template)
         self.assertNotIn("matrix.config == 'Debug'", template)
-        self.assertIn(".github/workflows/test-", template)
 
 if __name__ == '__main__': unittest.main()

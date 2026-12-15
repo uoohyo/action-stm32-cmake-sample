@@ -3,15 +3,6 @@ name: Test STM32CubeCLT v1.16.0
 run-name: Verify 1.16.0 ${{ inputs.validation_key || github.sha }}
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'f103c8t6_project/**'
-      - '.github/workflows/test-stm32-v1.16.0.yml'
-      - '.github/templates/test-stm32-template.yml'
-      - '.github/scripts/verify_output.py'
-      - '.github/scripts/test_results.py'
   workflow_dispatch:
     inputs:
       validation_key:
