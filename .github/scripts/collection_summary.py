@@ -8,9 +8,9 @@ import sys
 def collection_summary(records):
     """Describe collection outcomes and the exact target runs in one summary."""
     counts = {status: sum(record.get("status") == status for record in records)
-              for status in ("success", "failure", "missing")}
+              for status in ("success", "failure", "missing", "pending")}
     lines = ["## Sample result collection", "",
-             f"Success: {counts['success']} | Failure: {counts['failure']} | Missing: {counts['missing']}", "",
+             f"Success: {counts['success']} | Failure: {counts['failure']} | Missing: {counts['missing']} | Pending: {counts['pending']}", "",
              "| Version | Status | Main commit | Target run |", "|---|---|---|---|"]
     for record in records:
         sha = record.get("head_sha", "-")[:12]

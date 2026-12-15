@@ -55,8 +55,8 @@ def collect(prefix):
                   "collection_status": "missing", "configurations": {}, "collected_at": utcnow()}
         try:
             runs = json.loads(gh("run", "list", "--workflow", workflow.name,
-                                 "--branch", "main", "--status", "completed", "--limit", "1",
-                                 "--json", "databaseId,headSha,headBranch,conclusion,updatedAt,event"))
+                                 "--branch", "main", "--limit", "1",
+                                 "--json", "databaseId,headSha,headBranch,conclusion,updatedAt,event,status"))
             if runs:
                 run = runs[0]
                 detail = json.loads(gh("api", f"repos/{repository}/actions/runs/{run['databaseId']}"))
@@ -66,22 +66,28 @@ def collect(prefix):
                         or detail.get("event") != run["event"]
                         or detail.get("head_sha") != run["headSha"]):
                     raise ValueError("Unexpected result branch")
-                records = []
-                with tempfile.TemporaryDirectory() as directory:
-                    proc = subprocess.run(["gh", "run", "download", str(run["databaseId"]),
-                                           "--pattern", f"test-result-{version}-*", "--dir", directory],
-                                          capture_output=True, text=True)
-                    if proc.returncode == 0:
-                        for file in Path(directory).rglob("*.json"):
-                            records.append(json.loads(file.read_text()))
-                    result = summarize(version, run, records, repository)
+                if run.get("status") != "completed":
+                    result.update(status="pending", collection_status="pending", head_sha=run["headSha"],
+                                  branch="main", run_id=str(run["databaseId"]), run_attempt=run["attempt"],
+                                  timestamp=run["updatedAt"],
+                                  log_url=f"https://github.com/{repository}/actions/runs/{run['databaseId']}")
+                else:
+                    records = []
+                    with tempfile.TemporaryDirectory() as directory:
+                        proc = subprocess.run(["gh", "run", "download", str(run["databaseId"]),
+                                               "--pattern", f"test-result-{version}-*", "--dir", directory],
+                                              capture_output=True, text=True)
+                        if proc.returncode == 0:
+                            for file in Path(directory).rglob("*.json"):
+                                records.append(json.loads(file.read_text()))
+                        result = summarize(version, run, records, repository)
             else:
                 result["collection_status"] = "not-run"
         except (subprocess.CalledProcessError, ValueError, KeyError, OSError) as exc:
             print(f"::warning::Cannot collect {version}: {type(exc).__name__}")
             result["status"] = "missing"
             result["collection_status"] = "collection-error"
-        if result["collection_status"] != "complete":
+        if result["collection_status"] not in ("complete", "pending"):
             degraded += 1
         (destination / f"{version}.json").write_text(json.dumps(result, indent=2) + "\n")
     if os.environ.get("GITHUB_OUTPUT"):
@@ -93,7 +99,8 @@ def save(version, config, status):
     result = {"schema_version": 2, "version": version, "configuration": config,
               "status": status, "timestamp": utcnow(), "branch": os.environ["GITHUB_REF_NAME"],
               "head_sha": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],
-              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"]}
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "validation_key": os.environ.get("VALIDATION_KEY", "")}
     destination = Path(".github/test-results")
     destination.mkdir(exist_ok=True)
     (destination / f"{version}-{config}.json").write_text(json.dumps(result, indent=2) + "\n")

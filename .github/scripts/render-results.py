@@ -10,7 +10,7 @@ repo = os.environ.get("GITHUB_REPOSITORY", "uoohyo/action-" + ("ccstudio-ide" if
 versions = [p.stem.split("-v", 1)[1] for p in Path(".github/workflows").glob(f"test-{prefix}-v*.yml")]
 versions.sort(key=lambda v: tuple(map(int, v.split("."))), reverse=True)
 lines = ["<!-- TEST_RESULTS_START -->", "", "## Test Results", "",
-         "Results below refer to the linked completed main-branch run, not a moving branch badge. Missing or legacy configuration evidence is not a passing result.", "",
+         "Results below refer to the linked main-branch run, not a moving branch badge. Pending, missing or legacy configuration evidence is not a passing result.", "",
          "| Version | Recorded status | Debug / Release | Commit | Run updated (UTC) | Details |",
          "|---|---|---|---|---|---|"]
 for version in versions:
