@@ -3,7 +3,7 @@ name: Update Test Results
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ['Test CCS v*', 'Test STM32CubeCLT v*']
+    workflows: ['Test CCS v*', 'Test STM32CubeCLT v*', 'Verify *']
     types: [requested, in_progress, completed]
   schedule:
     - cron: '17 */6 * * *'
@@ -48,7 +48,6 @@ jobs:
 
       - name: Update README Table
         run: |
-          chmod +x .github/scripts/update-readme-table.sh
           bash .github/scripts/update-readme-table.sh
 
       - name: Commit README Updates
