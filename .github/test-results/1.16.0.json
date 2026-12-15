@@ -7,12 +7,12 @@
     "Release": "success",
     "Debug": "success"
   },
-  "head_sha": "07b4c82f1f947ee1f6123ab9bddd6780cf92cfba",
+  "head_sha": "1150cd5cc5f21f95b6b4c86bd31184a80addfc62",
   "branch": "main",
-  "run_id": "49499209868",
+  "run_id": "49586770410",
   "run_attempt": 1,
-  "timestamp": "2026-12-15T08:38:30Z",
-  "collected_at": "2026-12-15T16:15:29Z",
-  "log_url": "https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49499209868",
+  "timestamp": "2026-12-15T16:16:05Z",
+  "collected_at": "2026-12-15T16:16:23Z",
+  "log_url": "https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49586770410",
   "workflow_conclusion": "success"
 }
