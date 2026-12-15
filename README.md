@@ -84,3 +84,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 See [automation validation and support boundaries](docs/automation-validation.md) for result semantics, local tests, and remaining production verification.
+
+## Automatic release verification
+
+An `action-versions-updated` notification reconciles published Action Releases with sample workflows. The dispatcher compares the Action tag commit, Docker image digest and sample source tree. A changed revision starts Debug and Release tests; repeated notifications for the same revision do not start duplicate tests, including after a failed test. Use the linked run's rerun control to retry a transient failure.
+
+Test completion refreshes the README immediately; the periodic collector remains a recovery path. The latest running validation is shown as pending, so an older successful run is not reported as verification of a newly deployed image. Both configurations must pass in the same run attempt. Re-run all jobs after a partial attempt to produce complete evidence.
+
+`PAT_TOKEN` needs Contents and Workflows write access to publish generated workflows. `GITHUB_TOKEN` with Actions write access dispatches the tests. Generated maintenance commits skip push-triggered tests because the dispatcher requests exactly the revisions requiring verification.
+
+Changes to sample sources, templates or automation scripts on `main` use the same revision-aware synchronization workflow as release notifications. Per-version workflows run through explicit dispatch, avoiding duplicate push and notification builds.

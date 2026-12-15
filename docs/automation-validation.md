@@ -31,9 +31,9 @@ the exact selected run attempt both pass and the workflow succeeds. The collecto
 the latest completed main-branch push or manual run per generated workflow, not an arbitrary PR run.
 Partial failed-job reruns deliberately do not mix evidence across attempts: rerun all
 jobs to obtain a complete two-configuration result for one attempt.
-An in-progress newer run does not erase the last completed result; its recorded SHA and
-run timestamp remain visible. This is not a claim that every version tested the latest
-README-only commit.
+An in-progress newer run is recorded as pending with its own SHA and run link. A previous
+success is not evidence for a newly deployed Action or image. README-only commits do not
+change the Action/image/sample validation fingerprint.
 
 Missing, legacy, incompatible, or inaccessible artifacts replace old success records
 with explicit missing evidence. README status, configuration outcomes, SHA, timestamp,

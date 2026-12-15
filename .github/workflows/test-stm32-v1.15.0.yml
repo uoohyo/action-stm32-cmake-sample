@@ -1,19 +1,21 @@
 name: Test STM32CubeCLT v1.15.0
 
+run-name: Verify 1.15.0 ${{ inputs.validation_key || github.sha }}
+
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'f103c8t6_project/**'
-      - '.github/workflows/test-stm32-v1.15.0.yml'
-      - '.github/templates/test-stm32-template.yml'
-      - '.github/scripts/verify_output.py'
-      - '.github/scripts/test_results.py'
   workflow_dispatch:
+    inputs:
+      validation_key:
+        description: 'Action, image and sample revision fingerprint'
+        type: string
+        default: ''
 
 permissions:
   contents: read
+
+env:
+  VALIDATION_KEY: ${{ inputs.validation_key }}
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 jobs:
   test:
@@ -29,6 +31,9 @@ jobs:
 
       - name: Remove previous configuration outputs
         run: rm -rf -- 'f103c8t6_project/build/${{ matrix.config }}'
+
+      - name: Verify requested upstream revision
+        run: python3 .github/scripts/dispatch-tests.py verify stm32 '1.15.0'
 
       - name: Build with STM32CubeCLT v1.15.0 - ${{ matrix.config }}
         id: build
@@ -48,11 +53,13 @@ jobs:
         run: |
           python3 .github/scripts/verify_output.py "$BUILD_OUTCOME" \
             'f103c8t6_project/build/${{ matrix.config }}' 'f103c8t6_project/build/${{ matrix.config }}/f103c8t6_project.elf' --elf
+          python3 .github/scripts/dispatch-tests.py verify stm32 '1.15.0'
           echo "status=success" >> "$GITHUB_OUTPUT"
 
       - name: Save Test Result
         if: always()
         env:
+          VALIDATION_KEY: ${{ inputs.validation_key }}
           RESULT_STATUS: ${{ steps.verify.outputs.status || 'failure' }}
         run: python3 .github/scripts/test_results.py save '1.15.0' '${{ matrix.config }}' "$RESULT_STATUS"
 
