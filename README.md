@@ -94,3 +94,5 @@ Test completion refreshes the README immediately; the periodic collector remains
 `PAT_TOKEN` needs Contents and Workflows write access to publish generated workflows. `GITHUB_TOKEN` with Actions write access dispatches the tests. Generated maintenance commits skip push-triggered tests because the dispatcher requests exactly the revisions requiring verification.
 
 Changes to sample sources, templates or automation scripts on `main` use the same revision-aware synchronization workflow as release notifications. Per-version workflows run through explicit dispatch, avoiding duplicate push and notification builds.
+
+The synchronization workflow uses `PAT_TOKEN` with Actions write permission for test dispatch so start/completion events can trigger README collection. The default token is retained for read-only test evidence and README commits.
