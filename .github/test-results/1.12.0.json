@@ -1,18 +1,14 @@
 {
   "schema_version": 2,
   "version": "1.12.0",
-  "status": "success",
-  "collection_status": "complete",
-  "configurations": {
-    "Debug": "success",
-    "Release": "success"
-  },
-  "head_sha": "07b4c82f1f947ee1f6123ab9bddd6780cf92cfba",
+  "status": "pending",
+  "collection_status": "pending",
+  "configurations": {},
+  "collected_at": "2026-12-15T16:15:19Z",
+  "head_sha": "1150cd5cc5f21f95b6b4c86bd31184a80addfc62",
   "branch": "main",
-  "run_id": "49499170266",
+  "run_id": "49586713791",
   "run_attempt": 1,
-  "timestamp": "2026-12-15T08:38:14Z",
-  "collected_at": "2026-12-15T14:06:55Z",
-  "log_url": "https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49499170266",
-  "workflow_conclusion": "success"
+  "timestamp": "2026-12-15T16:15:19Z",
+  "log_url": "https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49586713791"
 }
