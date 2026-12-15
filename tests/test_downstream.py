@@ -56,6 +56,31 @@ class DownstreamTests(unittest.TestCase):
         self.assertEqual(command.call_args.args, ('gh', 'workflow', 'run', 'test-stm32-v1.2.4.yml',
                          '--repo', 'owner/repo', '--ref', 'main', '-f', 'validation_key=new-key'))
 
+    def test_registry_rate_limit_recovers_before_computing_revision(self):
+        from urllib.error import HTTPError
+        response = StringIO(json.dumps({'digest': 'sha256:' + '1' * 64}))
+        limited = HTTPError('https://hub.docker.com/', 429, 'Too Many Requests', {}, None)
+        with patch.object(pipeline, 'action_commit', return_value='a' * 40), \
+                patch.object(pipeline, 'command', return_value='tree'), \
+                patch.object(pipeline, 'urlopen', side_effect=[limited, limited, response]) as request, \
+                patch('time.sleep') as sleep:
+            key, sha, digest = pipeline.current_revision('stm32', '1.2.3')
+        self.assertEqual(key, pipeline.validation_key(sha, digest, 'tree\ntree\ntree'))
+        self.assertEqual(request.call_count, 3)
+        self.assertEqual(sleep.call_count, 2)
+
+    def test_registry_retry_is_bounded_and_does_not_retry_auth_or_missing_tags(self):
+        from urllib.error import HTTPError
+        for status, attempts in [(429, 3), (401, 1), (403, 1), (404, 1)]:
+            with self.subTest(status=status), \
+                    patch.object(pipeline, 'action_commit', return_value='a' * 40), \
+                    patch.object(pipeline, 'urlopen', side_effect=HTTPError('https://hub.docker.com/', status, 'Rejected', {}, None)) as request, \
+                    patch('time.sleep') as sleep:
+                with self.assertRaises(HTTPError):
+                    pipeline.current_revision('stm32', '1.2.3')
+                self.assertEqual(request.call_count, attempts)
+                self.assertEqual(sleep.call_count, attempts - 1)
+
     def test_registry_failure_prevents_dispatch_and_fails_the_run(self):
         with patch.dict(os.environ, GITHUB_REPOSITORY='owner/repo'), \
                 patch.object(pipeline, 'current_revision', side_effect=OSError('registry unavailable')), \

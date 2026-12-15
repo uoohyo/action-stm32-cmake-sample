@@ -7,6 +7,8 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import time
+from urllib.error import HTTPError
 from urllib.request import urlopen
 
 
@@ -65,8 +67,15 @@ def current_revision(kind, version):
     image = 'ccstudio-ide' if kind == 'ccs' else 'stm32-cmake'
     version_number(version)
     sha = action_commit('uoohyo/' + action, version)
-    with urlopen(f'https://hub.docker.com/v2/repositories/uoohyo/{image}/tags/{version}', timeout=30) as response:
-        digest = json.load(response)['digest']
+    for attempt in range(3):
+        try:
+            with urlopen(f'https://hub.docker.com/v2/repositories/uoohyo/{image}/tags/{version}', timeout=30) as response:
+                digest = json.load(response)['digest']
+            break
+        except HTTPError as error:
+            if error.code != 429 or attempt == 2:
+                raise
+            time.sleep(5 * (attempt + 1))
     project = f'projects/f28335_v{version}' if kind == 'ccs' else 'f103c8t6_project'
     tree = '\n'.join(command('git', 'rev-parse', 'HEAD:' + path) for path in
                      [project, '.github/templates', '.github/scripts'])
