@@ -5,7 +5,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/github/v/release/uoohyo/action-stm32-cmake?logo=github" alt="Latest Release" />
-  <img src="https://img.shields.io/github/actions/workflow/status/uoohyo/action-stm32-cmake-sample/maintain-test-workflows.yml?branch=main&label=workflow%20sync" alt="Workflow Sync" />
+  <img src="https://img.shields.io/github/actions/workflow/status/uoohyo/action-stm32-cmake-sample/sync-test-workflows.yml?branch=main&label=workflow%20sync" alt="Workflow Sync" />
   <img src="https://img.shields.io/badge/STM32CubeCLT%20Versions-13-blue" alt="STM32CubeCLT Versions" />
   <img src="https://img.shields.io/badge/Device-STM32F103C8T6-orange" alt="Target Device" />
   <img src="https://img.shields.io/badge/License-MIT-green" alt="License" />
@@ -18,23 +18,23 @@ This repository provides **comprehensive compatibility testing** for the [uoohyo
 
 ## Test Results
 
-This table shows the build status for all tested STM32CubeCLT versions:
+Results below refer to the linked completed main-branch run, not a moving branch badge. Missing or legacy configuration evidence is not a passing result.
 
-| STM32CubeCLT Version | Build Status | Configurations | Last Updated | Details |
-|----------------------|--------------|----------------|--------------|---------|
-| v1.21.0 | ![Build Status](https://img.shields.io/github/actions/workflow/status/uoohyo/action-stm32-cmake-sample/test-stm32-v1.21.0.yml?branch=main&label=) | Debug, Release | 2026-05-15 | [Logs](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/25905695190) |
-| v1.20.0 | ![Build Status](https://img.shields.io/github/actions/workflow/status/uoohyo/action-stm32-cmake-sample/test-stm32-v1.20.0.yml?branch=main&label=) | Debug, Release | 2026-05-15 | [Logs](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/25905695193) |
-| v1.19.0 | ![Build Status](https://img.shields.io/github/actions/workflow/status/uoohyo/action-stm32-cmake-sample/test-stm32-v1.19.0.yml?branch=main&label=) | Debug, Release | 2026-05-15 | [Logs](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/25905695225) |
-| v1.18.0 | ![Build Status](https://img.shields.io/github/actions/workflow/status/uoohyo/action-stm32-cmake-sample/test-stm32-v1.18.0.yml?branch=main&label=) | Debug, Release | 2026-05-15 | [Logs](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/25905695229) |
-| v1.17.0 | ![Build Status](https://img.shields.io/github/actions/workflow/status/uoohyo/action-stm32-cmake-sample/test-stm32-v1.17.0.yml?branch=main&label=) | Debug, Release | 2026-05-15 | [Logs](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/25905695243) |
-| v1.16.0 | ![Build Status](https://img.shields.io/github/actions/workflow/status/uoohyo/action-stm32-cmake-sample/test-stm32-v1.16.0.yml?branch=main&label=) | Debug, Release | 2026-05-15 | [Logs](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/25905695198) |
-| v1.15.1 | ![Build Status](https://img.shields.io/github/actions/workflow/status/uoohyo/action-stm32-cmake-sample/test-stm32-v1.15.1.yml?branch=main&label=) | Debug, Release | 2026-05-15 | [Logs](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/25905695216) |
-| v1.15.0 | ![Build Status](https://img.shields.io/github/actions/workflow/status/uoohyo/action-stm32-cmake-sample/test-stm32-v1.15.0.yml?branch=main&label=) | Debug, Release | 2026-05-15 | [Logs](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/25905695212) |
-| v1.14.0 | ![Build Status](https://img.shields.io/github/actions/workflow/status/uoohyo/action-stm32-cmake-sample/test-stm32-v1.14.0.yml?branch=main&label=) | Debug, Release | 2026-05-15 | [Logs](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/25905695220) |
-| v1.13.0 | ![Build Status](https://img.shields.io/github/actions/workflow/status/uoohyo/action-stm32-cmake-sample/test-stm32-v1.13.0.yml?branch=main&label=) | Debug, Release | 2026-05-15 | [Logs](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/25905695224) |
-| v1.12.1 | ![Build Status](https://img.shields.io/github/actions/workflow/status/uoohyo/action-stm32-cmake-sample/test-stm32-v1.12.1.yml?branch=main&label=) | Debug, Release | 2026-05-15 | [Logs](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/25905695186) |
-| v1.12.0 | ![Build Status](https://img.shields.io/github/actions/workflow/status/uoohyo/action-stm32-cmake-sample/test-stm32-v1.12.0.yml?branch=main&label=) | Debug, Release | 2026-05-15 | [Logs](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/25905695234) |
-| v1.11.1 | ![Build Status](https://img.shields.io/github/actions/workflow/status/uoohyo/action-stm32-cmake-sample/test-stm32-v1.11.1.yml?branch=main&label=) | Debug, Release | 2026-05-15 | [Logs](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/25905695219) |
+| Version | Recorded status | Debug / Release | Commit | Run updated (UTC) | Details |
+|---|---|---|---|---|---|
+| v1.21.0 | success | success / success | 740f48cb6bba | 2026-10-24T17:48:00Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/40117015160) |
+| v1.20.0 | success | success / success | 740f48cb6bba | 2026-10-24T17:47:25Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/40117015095) |
+| v1.19.0 | success | success / success | 740f48cb6bba | 2026-10-24T17:43:16Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/40117015063) |
+| v1.18.0 | success | success / success | 740f48cb6bba | 2026-10-24T17:48:44Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/40117015125) |
+| v1.17.0 | success | success / success | 740f48cb6bba | 2026-10-24T17:48:04Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/40117015059) |
+| v1.16.0 | success | success / success | 740f48cb6bba | 2026-10-24T17:47:00Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/40117015201) |
+| v1.15.1 | success | success / success | 740f48cb6bba | 2026-10-24T17:47:47Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/40117015174) |
+| v1.15.0 | success | success / success | 740f48cb6bba | 2026-10-24T17:48:47Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/40117015105) |
+| v1.14.0 | success | success / success | 740f48cb6bba | 2026-10-24T17:45:52Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/40117015167) |
+| v1.13.0 | success | success / success | 740f48cb6bba | 2026-10-24T17:48:42Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/40117015151) |
+| v1.12.1 | success | success / success | 740f48cb6bba | 2026-10-24T17:48:31Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/40117015072) |
+| v1.12.0 | success | success / success | 740f48cb6bba | 2026-10-24T17:48:26Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/40117015114) |
+| v1.11.1 | success | success / success | 740f48cb6bba | 2026-10-24T17:47:21Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/40117015104) |
 
 <!-- TEST_RESULTS_END -->
 
@@ -82,3 +82,5 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+See [automation validation and support boundaries](docs/automation-validation.md) for result semantics, local tests, and remaining production verification.
