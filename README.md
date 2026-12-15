@@ -22,7 +22,7 @@ Results below refer to the linked main-branch run, not a moving branch badge. Pe
 
 | Version | Recorded status | Debug / Release | Commit | Run updated (UTC) | Details |
 |---|---|---|---|---|---|
-| v1.21.0 | success | success / success | 07b4c82f1f94 | 2026-12-15T08:44:23Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49499241958) |
+| v1.21.0 | pending | missing / missing | 5fe2fae7dd12 | 2026-12-15T08:52:39Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49501729799) |
 | v1.20.0 | success | success / success | 07b4c82f1f94 | 2026-12-15T08:40:18Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49499235642) |
 | v1.19.0 | success | success / success | 07b4c82f1f94 | 2026-12-15T08:39:26Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49499229358) |
 | v1.18.0 | success | success / success | 07b4c82f1f94 | 2026-12-15T08:39:01Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49499223080) |
