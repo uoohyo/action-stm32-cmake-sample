@@ -21,6 +21,7 @@ jobs:
   test:
     name: Build & Test
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     strategy:
       matrix:
         config: [Debug, Release]
