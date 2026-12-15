@@ -19,6 +19,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - name: Generate workflows from the current template
+        run: |
+          printf '%s\n' .github/workflows/test-stm32-v*.yml \
+            | sed 's|.github/workflows/test-stm32-v||; s|.yml$||' > "$RUNNER_TEMP/sample-versions.txt"
+          python3 .github/scripts/dispatch-tests.py prepare stm32 "$RUNNER_TEMP/sample-versions.txt"
       - name: Validate scripts and generated workflows
         run: |
           python3 -m unittest discover -s tests -v

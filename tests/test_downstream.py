@@ -56,6 +56,31 @@ class DownstreamTests(unittest.TestCase):
         self.assertEqual(command.call_args.args, ('gh', 'workflow', 'run', 'test-stm32-v1.2.4.yml',
                          '--repo', 'owner/repo', '--ref', 'main', '-f', 'validation_key=new-key'))
 
+    def test_prepare_renders_new_and_existing_workflows_idempotently(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / '.github/templates').mkdir(parents=True)
+            workflows = root / '.github/workflows'
+            workflows.mkdir()
+            (root / '.github/templates/test-stm32-template.yml').write_text('name: Test {{VERSION}}\ntimeout-minutes: 45\n')
+            (workflows / 'test-stm32-v1.2.3.yml').write_text('old generated content')
+            (workflows / 'sync.yml').write_text('preserve')
+            previous = Path.cwd()
+            try:
+                os.chdir(root)
+                pipeline.prepare('stm32', ['1.2.3', '1.2.4'])
+                first = {p.name: p.read_text() for p in workflows.iterdir()}
+                self.assertEqual(first['test-stm32-v1.2.4.yml'], 'name: Test 1.2.4\ntimeout-minutes: 45\n')
+                self.assertEqual(first['test-stm32-v1.2.3.yml'], 'name: Test 1.2.3\ntimeout-minutes: 45\n')
+                self.assertEqual(first['sync.yml'], 'preserve')
+                pipeline.prepare('stm32', ['1.2.3', '1.2.4'])
+                self.assertEqual(first, {p.name: p.read_text() for p in workflows.iterdir()})
+                with self.assertRaises(ValueError):
+                    pipeline.prepare('stm32', ['1.2.5', '../invalid'])
+                self.assertFalse((workflows / 'test-stm32-v1.2.5.yml').exists())
+            finally:
+                os.chdir(previous)
+
     def test_registry_rate_limit_recovers_before_computing_revision(self):
         from urllib.error import HTTPError
         response = StringIO(json.dumps({'digest': 'sha256:' + '1' * 64}))
