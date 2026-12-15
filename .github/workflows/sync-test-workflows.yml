@@ -103,44 +103,8 @@ jobs:
             cat /tmp/removed_versions.txt
           fi
 
-      - name: Prepare missing sample projects
+      - name: Prepare sample projects and workflows
         run: python3 .github/scripts/dispatch-tests.py prepare stm32 /tmp/all_versions.txt
-
-      - name: Generate Workflows for New Versions
-        run: |
-          echo "=== Generating workflow files for new versions ==="
-          NEW_COUNT=$(wc -l < /tmp/new_versions.txt)
-
-          if [ "$NEW_COUNT" -eq 0 ]; then
-            echo "No new versions to add"
-            exit 0
-          fi
-
-          while IFS= read -r version; do
-            [ -z "$version" ] && continue
-
-            echo "Creating workflow for v${version}..."
-            sed "s/{{VERSION}}/${version}/g" \
-              .github/templates/test-stm32-template.yml \
-              > .github/workflows/test-stm32-v${version}.yml
-
-            echo "✅ Created: .github/workflows/test-stm32-v${version}.yml"
-          done < /tmp/new_versions.txt
-
-      - name: Update Existing Workflows from Template
-        run: |
-          echo "=== Updating all existing workflows from template ==="
-
-          while IFS= read -r version; do
-            [ -z "$version" ] && continue
-
-            echo "Updating workflow for v${version}..."
-            sed "s/{{VERSION}}/${version}/g" \
-              .github/templates/test-stm32-template.yml \
-              > .github/workflows/test-stm32-v${version}.yml
-
-            echo "✅ Updated: .github/workflows/test-stm32-v${version}.yml"
-          done < /tmp/all_versions.txt
 
       - name: Remove Workflows for Deleted Versions
         run: |

@@ -45,6 +45,18 @@ def ensure_project(version, root=Path('projects')):
         (destination / name).write_text(content)
 
 
+def prepare(kind, versions):
+    for version in versions:
+        version_number(version)
+    if kind == 'ccs':
+        for version in versions:
+            ensure_project(version)
+    template = Path(f'.github/templates/test-{kind}-template.yml').read_text()
+    for version in versions:
+        Path(f'.github/workflows/test-{kind}-v{version}.yml').write_text(
+            template.replace('{{VERSION}}', version))
+
+
 def command(*args):
     return subprocess.check_output(args, text=True).strip()
 
@@ -120,8 +132,7 @@ if __name__ == '__main__':
     versions = Path(args.versions_file).read_text().splitlines()
     for version in versions:
         version_number(version)
-    if args.command == 'prepare' and args.kind == 'ccs':
-        for version in versions:
-            ensure_project(version)
+    if args.command == 'prepare':
+        prepare(args.kind, versions)
     elif args.command == 'dispatch':
         dispatch(args.kind, versions)
