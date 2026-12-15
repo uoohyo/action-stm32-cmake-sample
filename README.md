@@ -22,13 +22,13 @@ Results below refer to the linked main-branch run, not a moving branch badge. Pe
 
 | Version | Recorded status | Debug / Release | Commit | Run updated (UTC) | Details |
 |---|---|---|---|---|---|
-| v1.21.0 | pending | missing / missing | 76dca62901f0 | 2026-12-15T16:43:49Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49592923919) |
-| v1.20.0 | pending | missing / missing | 76dca62901f0 | 2026-12-15T16:44:01Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49592914137) |
-| v1.19.0 | pending | missing / missing | 76dca62901f0 | 2026-12-15T16:43:18Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49592904665) |
-| v1.18.0 | pending | missing / missing | 76dca62901f0 | 2026-12-15T16:43:29Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49592894542) |
-| v1.17.0 | pending | missing / missing | 76dca62901f0 | 2026-12-15T16:43:31Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49592882058) |
-| v1.16.0 | pending | missing / missing | 76dca62901f0 | 2026-12-15T16:43:23Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49592869897) |
-| v1.15.1 | pending | missing / missing | 76dca62901f0 | 2026-12-15T16:43:33Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49592860755) |
+| v1.21.0 | success | success / success | 76dca62901f0 | 2026-12-15T16:44:48Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49592923919) |
+| v1.20.0 | success | success / success | 76dca62901f0 | 2026-12-15T16:45:05Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49592914137) |
+| v1.19.0 | success | success / success | 76dca62901f0 | 2026-12-15T16:45:37Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49592904665) |
+| v1.18.0 | success | success / success | 76dca62901f0 | 2026-12-15T16:44:10Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49592894542) |
+| v1.17.0 | success | success / success | 76dca62901f0 | 2026-12-15T16:44:17Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49592882058) |
+| v1.16.0 | success | success / success | 76dca62901f0 | 2026-12-15T16:44:17Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49592869897) |
+| v1.15.1 | success | success / success | 76dca62901f0 | 2026-12-15T16:44:16Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49592860755) |
 | v1.15.0 | success | success / success | 76dca62901f0 | 2026-12-15T16:43:53Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49592851114) |
 | v1.14.0 | success | success / success | 76dca62901f0 | 2026-12-15T16:43:48Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49592841839) |
 | v1.13.0 | success | success / success | 76dca62901f0 | 2026-12-15T16:43:52Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49592833213) |
