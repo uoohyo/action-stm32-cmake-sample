@@ -23,7 +23,7 @@ Results below refer to the linked main-branch run, not a moving branch badge. Pe
 | Version | Recorded status | Debug / Release | Commit | Run updated (UTC) | Details |
 |---|---|---|---|---|---|
 | v1.23.0 | success | success / success | 3f724863ac0d | 2026-12-16T00:37:43Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49685050317) |
-| v1.22.0 | pending | missing / missing | 282cec8b751a | 2026-12-16T00:50:02Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49687104831) |
+| v1.22.0 | success | success / success | 282cec8b751a | 2026-12-16T00:51:06Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49687104831) |
 | v1.21.0 | success | success / success | 76dca62901f0 | 2026-12-15T16:44:48Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49592923919) |
 | v1.20.0 | success | success / success | 76dca62901f0 | 2026-12-15T16:45:05Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49592914137) |
 | v1.19.0 | success | success / success | 76dca62901f0 | 2026-12-15T16:45:37Z | [Run](https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49592904665) |
