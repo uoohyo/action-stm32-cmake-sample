@@ -1,0 +1,14 @@
+{
+  "schema_version": 2,
+  "version": "1.22.0",
+  "status": "pending",
+  "collection_status": "pending",
+  "configurations": {},
+  "collected_at": "2026-12-16T00:50:29Z",
+  "head_sha": "282cec8b751a53c68c5e3ebb3d86bbc6a67cc27f",
+  "branch": "main",
+  "run_id": "49687104831",
+  "run_attempt": 1,
+  "timestamp": "2026-12-16T00:50:02Z",
+  "log_url": "https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49687104831"
+}
