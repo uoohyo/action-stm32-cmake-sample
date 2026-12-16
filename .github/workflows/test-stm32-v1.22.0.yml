@@ -1,0 +1,74 @@
+name: Test STM32CubeCLT v1.22.0
+
+run-name: Verify 1.22.0 ${{ inputs.validation_key || github.sha }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      validation_key:
+        description: 'Action, image and sample revision fingerprint'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+env:
+  VALIDATION_KEY: ${{ inputs.validation_key }}
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  test:
+    name: Build & Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      matrix:
+        config: [Debug, Release]
+      fail-fast: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Remove previous configuration outputs
+        run: rm -rf -- 'f103c8t6_project/build/${{ matrix.config }}'
+
+      - name: Verify requested upstream revision
+        run: python3 .github/scripts/dispatch-tests.py verify stm32 '1.22.0'
+
+      - name: Build with STM32CubeCLT v1.22.0 - ${{ matrix.config }}
+        id: build
+        uses: uoohyo/action-stm32-cmake@v1.22.0
+        continue-on-error: true
+        with:
+          project-path: 'f103c8t6_project'
+          build-config: ${{ matrix.config }}
+          build-target: 'all'
+          cmake-args: '--preset ${{ matrix.config }}'
+
+      - name: Verify Build Output
+        id: verify
+        if: always()
+        env:
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+        run: |
+          python3 .github/scripts/verify_output.py "$BUILD_OUTCOME" \
+            'f103c8t6_project/build/${{ matrix.config }}' 'f103c8t6_project/build/${{ matrix.config }}/f103c8t6_project.elf' --elf
+          python3 .github/scripts/dispatch-tests.py verify stm32 '1.22.0'
+          echo "status=success" >> "$GITHUB_OUTPUT"
+
+      - name: Save Test Result
+        if: always()
+        env:
+          VALIDATION_KEY: ${{ inputs.validation_key }}
+          RESULT_STATUS: ${{ steps.verify.outputs.status || 'failure' }}
+        run: python3 .github/scripts/test_results.py save '1.22.0' '${{ matrix.config }}' "$RESULT_STATUS"
+
+      - name: Upload Test Result
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-result-1.22.0-${{ matrix.config }}-attempt-${{ github.run_attempt }}
+          path: .github/test-results/1.22.0-${{ matrix.config }}.json
+          if-no-files-found: error
+          retention-days: 90
