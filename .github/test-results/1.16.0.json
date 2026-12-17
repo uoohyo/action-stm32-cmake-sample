@@ -12,7 +12,7 @@
   "run_id": "49592869897",
   "run_attempt": 1,
   "timestamp": "2026-12-15T16:44:17Z",
-  "collected_at": "2026-12-17T06:04:47Z",
+  "collected_at": "2026-12-17T13:24:14Z",
   "log_url": "https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49592869897",
   "workflow_conclusion": "success"
 }
