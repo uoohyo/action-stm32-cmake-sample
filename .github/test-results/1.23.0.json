@@ -4,15 +4,15 @@
   "status": "success",
   "collection_status": "complete",
   "configurations": {
-    "Release": "success",
-    "Debug": "success"
+    "Debug": "success",
+    "Release": "success"
   },
   "head_sha": "3f724863ac0d4eaf3492711353440cc5e01cf2b3",
   "branch": "main",
   "run_id": "49685050317",
   "run_attempt": 1,
   "timestamp": "2026-12-16T00:37:43Z",
-  "collected_at": "2026-12-17T13:24:27Z",
+  "collected_at": "2026-12-17T22:14:24Z",
   "log_url": "https://github.com/uoohyo/action-stm32-cmake-sample/actions/runs/49685050317",
   "workflow_conclusion": "success"
 }
